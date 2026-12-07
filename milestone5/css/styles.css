@@ -1,0 +1,77 @@
+body {
+    background: #f4f6f9;
+}
+
+.book-card {
+    cursor: pointer;
+    transition: all .3s ease;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+}
+
+.book-card img {
+    height: 280px;
+    object-fit: cover;
+}
+
+.list-view {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.list-view .book-card {
+    flex-direction: row;
+    display: flex;
+    align-items: center;
+}
+
+.list-view .book-card img {
+    width: 140px;
+    height: 200px;
+}
+
+.hidden {
+    display: none;
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 7px solid #ddd;
+    border-top: 7px solid #0d6efd;
+    border-radius: 50%;
+    margin: 20px auto;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+#bookDetails img {
+    max-height: 450px;
+    object-fit: cover;
+}
+
+@media(max-width:768px) {
+
+    .book-card img {
+        height: 220px;
+    }
+
+    .list-view .book-card {
+        flex-direction: column;
+    }
+
+}
