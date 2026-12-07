@@ -1,20 +1,125 @@
+/* ===== GLOBAL ===== */
+
+:root {
+    --bs-primary: #003366;
+    --bs-primary-rgb: 0, 51, 102;
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     background: #f4f6f9;
+    color: #333;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ===== HEADINGS ===== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: #003366;
+}
+
+/* ===== BOOTSTRAP NAVBAR ===== */
+
+.navbar,
+.bg-primary,
+.navbar-dark {
+    background-color: #003366 !important;
+}
+
+/* ===== BUTTONS ===== */
+
+.btn-primary,
+button {
+    background-color: #003366;
+    border-color: #003366;
+    color: #fff;
+}
+
+.btn-primary:hover,
+button:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+}
+
+.btn-outline-primary {
+    color: #003366;
+    border-color: #003366;
+}
+
+.btn-outline-primary:hover {
+    background-color: #003366;
+    border-color: #003366;
+    color: #fff;
+}
+
+.active-view {
+    background-color: #28a745 !important;
+    border-color: #28a745 !important;
+    color: white !important;
+}
+
+/* ===== CARDS ===== */
+
+.card,
+.book-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all .3s ease;
 }
 
 .book-card {
     cursor: pointer;
-    transition: all .3s ease;
 }
 
 .book-card:hover {
     transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .15);
 }
+
+.card-header {
+    background-color: #003366;
+    color: white;
+    border-bottom: none;
+}
+
+/* ===== BOOK IMAGES ===== */
 
 .book-card img {
     height: 280px;
     object-fit: cover;
+    width: 100%;
 }
+
+#bookDetails img {
+    max-height: 450px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+/* ===== BOOK TEXT ===== */
+
+.book-card h3,
+.card-title {
+    color: #003366;
+}
+
+.book-card p,
+.card-text {
+    color: #666;
+}
+
+/* ===== LIST VIEW ===== */
 
 .list-view {
     display: flex;
@@ -23,15 +128,63 @@ body {
 }
 
 .list-view .book-card {
-    flex-direction: row;
     display: flex;
+    flex-direction: row;
     align-items: center;
+    text-align: left;
+    gap: 15px;
 }
 
 .list-view .book-card img {
     width: 140px;
     height: 200px;
+    flex-shrink: 0;
 }
+
+/* ===== GRID VIEW ===== */
+
+.grid-view {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+/* ===== FORMS ===== */
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #003366;
+    box-shadow: 0 0 0 0.25rem rgba(0, 51, 102, 0.25);
+}
+
+/* ===== LINKS ===== */
+
+a {
+    color: #0056b3;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #003366;
+    text-decoration: underline;
+}
+
+/* ===== PAGINATION ===== */
+
+.page-link {
+    color: #003366;
+}
+
+.page-link:hover {
+    color: #0056b3;
+}
+
+.page-item.active .page-link {
+    background-color: #003366;
+    border-color: #003366;
+}
+
+/* ===== SPINNER ===== */
 
 .hidden {
     display: none;
@@ -40,15 +193,14 @@ body {
 .spinner {
     width: 60px;
     height: 60px;
-    border: 7px solid #ddd;
-    border-top: 7px solid #0d6efd;
-    border-radius: 50%;
     margin: 20px auto;
+    border: 7px solid #ddd;
+    border-top: 7px solid #003366;
+    border-radius: 50%;
     animation: spin 1s linear infinite;
 }
 
 @keyframes spin {
-
     from {
         transform: rotate(0deg);
     }
@@ -56,22 +208,30 @@ body {
     to {
         transform: rotate(360deg);
     }
-
 }
 
-#bookDetails img {
-    max-height: 450px;
-    object-fit: cover;
+/* ===== ALERTS / ERRORS ===== */
+
+#errorMessage {
+    color: #cc0000;
+    font-weight: bold;
+    text-align: center;
 }
 
-@media(max-width:768px) {
+/* ===== MOBILE ===== */
 
+@media (max-width: 768px) {
     .book-card img {
         height: 220px;
     }
 
     .list-view .book-card {
         flex-direction: column;
+        text-align: center;
     }
 
+    .list-view .book-card img {
+        width: 100%;
+        height: 220px;
+    }
 }
